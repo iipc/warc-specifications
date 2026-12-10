@@ -159,6 +159,8 @@ Available at: <https://tools.ietf.org/html/rfc5322>
 1997 (W3C profile of ISO 8601:1988). Available at:
 <http://www.w3.org/TR/NOTE-datetime>
 
+[W3CDTF]: http://www.w3.org/TR/NOTE-datetime "Date and Time Formats: note submitted to the W3C."
+
 Terms, definitions and abbreviated terms
 ========================================
 
@@ -471,14 +473,14 @@ WARC-Date (mandatory)
 ---------------------
 
 The WARC-Date is a UTC timestamp as described in the W3C profile of ISO
-8601:1988 \[W3CDTF\], for example YYYY-MM-DDThh:mm:ssZ. The timestamp
+8601:1988 [W3CDTF], for example YYYY-MM-DDThh:mm:ssZ. The timestamp
 shall represent the instant that data capture for record creation began.
 Multiple records written as part of a single capture event (see section
 5.7) shall use the same WARC-Date, even though the times of their
 writing will not be exactly synchronized.
 
 WARC-Date may be specified at any of the levels of granularity described
-in \[W3CDTF\]. If WARC-Date includes a decimal fraction of a second, the
+in [W3CDTF]. If WARC-Date includes a decimal fraction of a second, the
 decimal fraction of a second shall have a minimum of 1 digit and a
 maximum of 9 digits. WARC-Date should be specified with as much
 precision as is accurately known. This document recommends no particular
@@ -491,6 +493,20 @@ match is not available.
 All records shall have a WARC-Date field.
 
 See Annex A for examples on usage of WARC-Date fields.
+
+> **Community clarification:** [#131](https://github.com/iipc/warc-specifications/issues/131)
+> Use profile 1 of [W3CDTF] with the UTC designator ("Z"):
+> ```
+> w3c-iso8601  = year [ "-" month [ "-" day [ "T" time "Z" ] ] ]
+> time         = hour ":" minute [ ":" second [ "." fraction ] ]
+> year         = 4DIGIT
+> month        = 2DIGIT
+> day          = 2DIGIT
+> hour         = 2DIGIT
+> minute       = 2DIGIT
+> second       = 2DIGIT
+> fraction     = 1*9DIGIT
+> ```
 
 WARC-Type (mandatory)
 ---------------------
