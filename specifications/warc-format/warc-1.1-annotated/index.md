@@ -495,7 +495,7 @@ All records shall have a WARC-Date field.
 See Annex A for examples on usage of WARC-Date fields.
 
 > **Community clarification:** [#131](https://github.com/iipc/warc-specifications/issues/131)
-> Use profile 1 of [W3CDTF] with the UTC designator ("Z"):
+> Use the UTC form of [W3CDTF] with time zone designator "Z":
 > ```
 > w3c-iso8601  = year [ "-" month [ "-" day [ "T" time "Z" ] ] ]
 > time         = hour ":" minute [ ":" second [ "." fraction ] ]
