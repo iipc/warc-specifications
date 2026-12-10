@@ -159,7 +159,16 @@ Available at: <https://tools.ietf.org/html/rfc5322>
 1997 (W3C profile of ISO 8601:1988). Available at:
 <http://www.w3.org/TR/NOTE-datetime>
 
-[W3CDTF]: http://www.w3.org/TR/NOTE-datetime "Date and Time Formats: note submitted to the W3C."
+[RFC 1035]: https://www.ietf.org/rfc/rfc1035.txt "Domain names — Implementation and specification"
+[RFC 2045]: https://www.ietf.org/rfc/rfc2045.txt "Multipurpose Internet Mail Extensions (MIME) Part One: Format of Internet Message Bodies"
+[RFC 2540]: https://tools.ietf.org/html/rfc2540 "Detached Domain Name System (DNS) Information"
+[RFC 2616]: https://www.ietf.org/rfc/rfc2616.txt "Hypertext Transfer Protocol — HTTP/1.1"
+[RFC 3629]: https://tools.ietf.org/html/rfc3629 "UTF-8, a transformation format of ISO 10646"
+[RFC 3986]: https://www.ietf.org/rfc/rfc3986.txt "Uniform Resource Identifier (URI): Generic Syntax"
+[RFC 4027]: https://tools.ietf.org/html/rfc4027 "Domain Name System Media Types"
+[RFC 4291]: https://tools.ietf.org/html/rfc4291 "IP Version 6 Addressing Architecture"
+[RFC 5322]: https://tools.ietf.org/html/rfc5322 "Internet Message Format"
+[W3CDTF]: http://www.w3.org/TR/NOTE-datetime "Date and Time Formats: note submitted to the W3C"
 
 Terms, definitions and abbreviated terms
 ========================================
@@ -253,14 +262,14 @@ content block and two new lines. The WARC record header shall consist of
 one first line declaring the record to be in the WARC format with a
 given version number, then a variable number of line-oriented named
 fields terminated by a blank line. The WARC record header format shall
-follow the general rules of HTTP/1.1 \[RFC 2616\] and \[RFC 5322\]
+follow the general rules of HTTP/1.1 \[[RFC 2616]\] and \[[RFC 5322]\]
 headers with one major exception: it shall also allow UTF-8 characters,
-as specified in \[RFC 3629\].
+as specified in \[[RFC 3629]\].
 
 The top-level view of a WARC file can be expressed in an ABNF grammar,
 reusing the augmented constructs defined in section 2.1 of HTTP/1.1
-\[RFC 2616\]. (In particular, note that to avoid the risk of confusion,
-where any WARC rule has the same name as an \[RFC 2616\] rule, the
+\[[RFC 2616]\]. (In particular, note that to avoid the risk of confusion,
+where any WARC rule has the same name as an \[[RFC 2616]\] rule, the
 definition here has been made the same, except in the case of the CHAR
 rule, which in WARC includes multibyte UTF- 8 characters.)
 
@@ -337,12 +346,12 @@ of the core format.
     uri           = <'URI' per RFC3986>
 
 Although UTF-8 characters are allowed, the 'encoded-word' mechanism of
-\[RFC2047\] may also be used when writing WARC fields and shall also be
+\[[RFC2047][RFC 2047]\] may also be used when writing WARC fields and shall also be
 understood by WARC reading software.
 
 > **Note:** The 'encoded-word' mechanism is underspecified for WARC, rarely
 > implemented and largely obsoleted by unicode. It was removed from
-> HTTP in RFC 7230.
+> HTTP in [RFC 7230](https://datatracker.ietf.org/doc/html/rfc7230#section-3.2.4).
 >
 > **Community recommendation:** [#67](https://github.com/iipc/warc-specifications/issues/67)
 > Do not implement the 'encoded-word' mechanism.
@@ -462,8 +471,8 @@ All records shall have a WARC-Record-ID field.
 Content-Length (mandatory)
 --------------------------
 
-The Content-Length is the number of octets in the block, similar to \[RFC
-2616\]. If no block is present, a value of "0" (zero) shall be used.
+The Content-Length is the number of octets in the block, similar to \[[RFC
+2616]\]. If no block is present, a value of "0" (zero) shall be used.
 
     Content-Length   = "Content-Length" ":" 1*DIGIT
 
@@ -473,14 +482,14 @@ WARC-Date (mandatory)
 ---------------------
 
 The WARC-Date is a UTC timestamp as described in the W3C profile of ISO
-8601:1988 [W3CDTF], for example YYYY-MM-DDThh:mm:ssZ. The timestamp
+8601:1988 \[[W3CDTF]\], for example YYYY-MM-DDThh:mm:ssZ. The timestamp
 shall represent the instant that data capture for record creation began.
 Multiple records written as part of a single capture event (see section
 5.7) shall use the same WARC-Date, even though the times of their
 writing will not be exactly synchronized.
 
 WARC-Date may be specified at any of the levels of granularity described
-in [W3CDTF]. If WARC-Date includes a decimal fraction of a second, the
+in \[[W3CDTF]\]. If WARC-Date includes a decimal fraction of a second, the
 decimal fraction of a second shall have a minimum of 1 digit and a
 maximum of 9 digits. WARC-Date should be specified with as much
 precision as is accurately known. This document recommends no particular
@@ -495,7 +504,7 @@ All records shall have a WARC-Date field.
 See Annex A for examples on usage of WARC-Date fields.
 
 > **Community clarification:** [#131](https://github.com/iipc/warc-specifications/issues/131)
-> Use the UTC form of [W3CDTF] with time zone designator "Z":
+> Use the UTC form of \[[W3CDTF]\] with time zone designator "Z":
 > ```
 > w3c-iso8601  = year [ "-" month [ "-" day [ "T" time "Z" ] ] ]
 > time         = hour ":" minute [ ":" second [ "." fraction ] ]
@@ -542,10 +551,10 @@ Annex A for examples on usage of WARC-Type fields.
 Content-Type
 ------------
 
-The Content-Type field is the MIME type (as defined in \[RFC 2045\]) of
+The Content-Type field is the MIME type (as defined in \[[RFC 2045]\]) of
 information contained in the record's block. For example, in HTTP
 request and response records, this would be 'application/http' as
-specified in 19.1 of \[RFC2616\] (or 'application/http; msgtype=request'
+specified in 19.1 of \[[RFC2616][RFC 2616]\] (or 'application/http; msgtype=request'
 and 'application/http; msgtype=response' respectively). In particular,
 the content-type is not the value of the HTTP Content-Type header in a
 HTTP response but a MIME type to describe the full archived HTTP message
@@ -628,7 +637,7 @@ record.
 > MD5 and SHA-256 that when encoded as Base32 would require the use of
 > padding.
 
-An example is a SHA-1 labelled Base32 (\[RFC4648\]) value:
+An example is a SHA-1 labelled Base32 (\[[RFC4648][RFC 4648]\]) value:
 
     WARC-Block-Digest: sha1:AB2CD3EF4GH5IJ6KL7MN8OPQ
 
@@ -697,7 +706,7 @@ A WARC-Payload-Digest is an optional parameter indicating the algorithm name and
 
     WARC-Payload-Digest = "WARC-Payload-Digest" ":" labelled-digest
 
-An example is a SHA-1 labelled Base32 (\[RFC4648\]) value:
+An example is a SHA-1 labelled Base32 (\[[RFC4648][RFC 4648]\]) value:
 
     WARC-Payload-Digest: sha1:3EF4GH5IJ6KL7MN8OPQAB2CD
 
@@ -710,7 +719,7 @@ An example is a SHA-1 labelled Base32 (\[RFC4648\]) value:
 No particular algorithm is recommended.
 
 The payload of an application/http block is its 'entity-body' (specified
-in \[RFC 2616\]). In contrast to WARC-Block-Digest, the
+in \[[RFC 2616]\]). In contrast to WARC-Block-Digest, the
 WARC-Payload-Digest field may also be used for data not actually present
 in the current record block, for example when a block is left off in
 accordance with a 'revisit' profile (see 6.7), or when a record is
@@ -728,7 +737,7 @@ WARC-IP-Address
 The WARC-IP-Address is the numeric Internet address contacted to
 retrieve any included content. An IPv4 address shall be written as a
 "dotted quad"; an IPv6 address shall be written as specified in
-\[RFC4291\]. For a HTTP retrieval, this will be the IP address used at
+\[[RFC4291][RFC 4291]\]. For a HTTP retrieval, this will be the IP address used at
 retrieval time corresponding to the hostname in the record's target-Uri.
 
     WARC-IP-Address = "WARC-IP-Address" ":" (ipv4 | ipv6)
@@ -806,7 +815,7 @@ For a 'revisit' record, it is the URI that was the target of a retrieval
 request. Indirectly, such as for a 'metadata', or 'conversion' record,
 it is a copy of the WARC-Target-URI appearing in the original record to
 which the newer record pertains. The URI in this value shall be written
-as specified in \[RFC 3986\].
+as specified in \[[RFC 3986]\].
 
     WARC-Target-URI    = "WARC-Target-URI" ":" uri
 
@@ -995,7 +1004,7 @@ following records.
 
 The format of this descriptive record block may vary, though the use of
 the "application/warc-fields" content-type is recommended. Allowable
-fields include, but are not limited to, all \[DCMI\] plus the following
+fields include, but are not limited to, all \[[DCMI]\] plus the following
 field definitions. All fields are optional.
 
 1. 'operator': contact information for the operator who created this
@@ -1048,8 +1057,8 @@ See B.2 for an example of a 'response' record.
 For a target-URI of the 'http' or 'https' schemes, a 'response' record
 block should contain the full HTTP response received over the network,
 including headers, i.e. it contains the 'response' message defined by
-section 6 of HTTP/1.1 (\[RFC 2616\]), or by any previous or subsequent
-version of HTTP compatible with section 6 of HTTP/1.1 (\[RFC 2616\]).
+section 6 of HTTP/1.1 (\[[RFC 2616]\]), or by any previous or subsequent
+version of HTTP compatible with section 6 of HTTP/1.1 (\[[RFC 2616]\]).
 
 The WARC record's Content-Type field should contain the value defined by
 HTTP/1.1, "application/http;msgtype=response". When software bugs,
@@ -1072,7 +1081,7 @@ A WARC-Concurrent-To field (or fields) may be used to associate the
 'metadata' record.
 
 The payload of a 'response' record with a target-URI of scheme 'http'
-or 'https' is defined as its 'entity-body' (as specified in \[RFC 2616]).
+or 'https' is defined as its 'entity-body' (as specified in \[[RFC 2616]\]).
 If a truncated 'response' record block contains less than the full
 entity-body, the payload is considered truncated at the same position.
 
@@ -1108,8 +1117,8 @@ See B.3 for an example of a 'resource' record.
 ### 'http' and 'https' schemes
 
 For a target-URI of the 'http' or 'https' schemes, a 'resource' record
-block shall contain the returned 'entity-body' (as specified in \[RFC
-2616\]), possibly truncated.
+block shall contain the returned 'entity-body' (as specified in \[[RFC
+2616]\]), possibly truncated.
 
 ### 'ftp' scheme
 
@@ -1119,9 +1128,9 @@ truncated.
 
 ### 'dns' scheme
 
-For a target-URI of the 'dns' scheme (\[RFC 4501\]), a 'resource' record
-shall contain material of content- type 'text/dns' (registered by \[RFC
-4027\] and defined by \[RFC 2540\] and \[RFC 1035\]) representing the
+For a target-URI of the 'dns' scheme (\[[RFC 4501]\]), a 'resource' record
+shall contain material of content- type 'text/dns' (registered by \[[RFC
+4027]\] and defined by \[[RFC 2540]\] and \[[RFC 1035]\]) representing the
 results of a single DNS lookup as described by the target-URI.
 
 ### Other URI schemes
@@ -1146,8 +1155,8 @@ See B.4 for an example of a 'request' record.
 For a target-URI of the 'http' or 'https' schemes, a 'request' record
 block should contain the full HTTP request sent over the network,
 including headers. That is, it contains the 'request' message defined by
-section 5 of HTTP/1.1 \[RFC 2616\], or by any previous or subsequent
-version of HTTP compatible with section 5 of HTTP/1.1 \[RFC 2616\].
+section 5 of HTTP/1.1 \[[RFC 2616]\], or by any previous or subsequent
+version of HTTP compatible with section 5 of HTTP/1.1 \[[RFC 2616]\].
 
 The WARC record's Content-Type field should contain the value defined by
 HTTP/1.1, "application/http;msgtype=request".
@@ -1160,7 +1169,7 @@ A WARC-Concurrent-To field (or fields) may be used to associate the
 'metadata' record.
 
 The payload of a 'request' record with a target-URI of scheme 'http' or
-'https' is defined as its 'entity- body' (as specified in \[RFC 2616\]).
+'https' is defined as its 'entity- body' (as specified in \[[RFC 2616]\]).
 If a truncated 'request' record block contains less than the full
 entity- body, the payload is considered truncated at the same position.
 
@@ -1187,7 +1196,7 @@ another specific record.
 
 The format of the metadata record block may vary. The
 "application/warc-fields" format may be used. Allowable fields include
-all \[DCMI\] plus the following field definitions. All fields are
+all \[[DCMI]\] plus the following field definitions. All fields are
 optional.
 
 - 'via': the referring URI from which the archived URI was discovered.
@@ -1994,8 +2003,8 @@ result in significant storage savings, while preserving random access to
 individual records.
 
 For this purpose, the GZIP format with customary "deflate" compression
-is recommended, as defined in \[RFC 1950\], \[RFC 1951\], and \[RFC
-1952\]. Freely available source code implementing this format is
+is recommended, as defined in \[[RFC 1950]\], \[[RFC 1951]\], and \[[RFC
+1952]\]. Freely available source code implementing this format is
 available, and the technique is free of patent encumbrances. The GZIP
 format is also widely used and supported across many free and commercial
 software packages and operating systems.
@@ -2006,7 +2015,7 @@ WARC files with GZIP.
 Record-at-time compression
 --------------------------
 
-As specified in 2.2 of the GZIP specification (see \[RFC 1952\]), a
+As specified in 2.2 of the GZIP specification (see \[[RFC 1952]\]), a
 valid GZIP file consists of any number of GZIP "members", each
 independently compressed.
 
@@ -2063,3 +2072,13 @@ Identifiers. May 2006. Available at: <https://tools.ietf.org/html/rfc4501>
 \[9\] RFC4648 JOSEFSSON S. The Base16, Base32, and Base64 Data
 Encodings. October 2006. Available at:
 <https://tools.ietf.org/html/rfc4648>
+
+[ARC]: http://www.archive.org/web/researcher/ArcFileFormat.php "ARC File Format"
+[DCMI]: http://dublincore.org/documents/dcmi-terms/ "DCMI Metadata Terms"
+[RFC 1950]: https://www.ietf.org/rfc/rfc1950.txt "ZLIB Compressed Data Format Specification version 3.3"
+[RFC 1951]: https://www.ietf.org/rfc/rfc1951.txt "Deflate Compressed Data Format Specification version 1.3"
+[RFC 1952]: https://www.ietf.org/rfc/rfc1952.txt "GZIP file format specification version 4.3"
+[RFC 2047]: https://www.ietf.org/rfc/rfc2047.txt "MIME (Multipurpose Internet Mail Extensions) Part Three: Message Header Extensions for Non-ASCII Text"
+[RFC 2048]: https://www.ietf.org/rfc/rfc2048.txt "Multipurpose Internet Mail Extensions (MIME) Part Four: Registration Procedures"
+[RFC 4501]: https://tools.ietf.org/html/rfc4501 "Domain Name System Uniform Resource Identifiers"
+[RFC 4648]: https://tools.ietf.org/html/rfc4648 "The Base16, Base32, and Base64 Data Encodings"
