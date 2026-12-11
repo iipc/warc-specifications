@@ -1973,6 +1973,21 @@ and to report that this is the last record and what the total size is
 
     [last 302 bytes of image/jpeg binary data here]
 
+> **Community errata:** [#126](https://github.com/iipc/warc-specifications/issues/126)
+> The 'continuation' record in this example is inconsistent with the
+> recommendation in [clause 7](#record-segmentation):
+>
+> > Segments other than the first should not contain other optional fields,
+> > as segments merely serve to continue the record data block of the first
+> > record.
+>
+> The example should be corrected as follows:
+>
+> * Remove `WARC-Payload-Digest` from the 'continuation' record (the first
+>   segment already carries it).
+> * Move `WARC-Identified-Payload-Type` from the 'continuation' record to
+>   the first segment ('response' record).
+
 Annex C: *(informative)* WARC file size and name recommendations
 ================================================================
 
