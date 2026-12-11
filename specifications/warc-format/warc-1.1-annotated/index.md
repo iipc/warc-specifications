@@ -695,10 +695,10 @@ Any record may have a WARC-Block-Digest field.
 >   compatibility labels with the recommended label. For example, 
 >   replace `SHA-1:` with `sha1:`
 > * To determine whether the digest was encoded as Base16 or Base32
->   check of the `digest-value` (see table below).
->    * In the case of MD5 the Base16 and Base32 encoding are both 32
->      characters long. Detect Base32 by the presence of a padding `=`
->      character at the end.
+>   check the length of the `digest-value` (see table below).
+>    * In the case of MD5, XXH3 and XXH128 the Base16 and Base32
+>      encodings are the same length. Detect Base32 by the presence of
+>      padding `=` characters at the end.
 > * When comparing digests to each other first decode or normalize the
 >   base encoding.
 > * Accept both uppercase and lowercase ASCII letters when decoding
