@@ -1241,7 +1241,7 @@ optional.
 - 'fetchTimeMs': time in milliseconds that it took to collect the
   archived URI, starting from the initiation of network traffic.
 
-> **Community recommendation:** #59
+> **Community clarification:** [#59](https://github.com/iipc/warc-specifications/issues/59)
 > The `hopsFromSeed` field comes from the [discovery path](https://heritrix.readthedocs.io/en/latest/glossary.html#discovery-path)
 > concept in the Heritrix web crawler. In Heritrix, an unshortened path
 > contains one character for each hop from the seed. For example, `LLLE`
