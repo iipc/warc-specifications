@@ -273,6 +273,13 @@ where any WARC rule has the same name as an \[[RFC 2616]\] rule, the
 definition here has been made the same, except in the case of the CHAR
 rule, which in WARC includes multibyte UTF- 8 characters.)
 
+> **Note:** WARC inherits the `implied *LWS` rule from [section 2.1 of RFC 2616](https://www.rfc-editor.org/info/rfc2616/#section-2.1) which allows inserting linear whitespace between adjacent tokens, quoted-strings and separators. This can include surprising locations that are not broadly supported by tools. In HTTP RFC 7230 this was replaced with [explicit grammer rules](https://www.rfc-editor.org/info/rfc7230/#section-3.2.3) for optional whitespace.
+>
+> **Community recommendation:** [#129](https://github.com/iipc/warc-specifications/issues/129) When writing WARC headers do not insert implied linear whitespace except:
+> - a single space before a field-value: `WARC-Type: response`
+> - a single space before a media-type parameter: `text/plain; charset=utf-8`
+
+
     warc-file    = 1*warc-record
     warc-record  = header CRLF
                    block CRLF CRLF
@@ -569,16 +576,16 @@ headers).
     attribute     = token
     value         = token | quoted-string
 
-> **Community errata:** [#38](https://github.com/iipc/warc-specifications/issues/38)
-> The grammar of `media-type` incorrectly disallows spaces which
-> makes it inconsistent with many of the examples in the standard. This
-> error was inherited from HTTP and has since been corrected by 
-> [RFC 7231](https://tools.ietf.org/html/rfc7231#section-3.1.1.1) as
-> follows.
+> **Note:** Linear whitespace may be inserted between tokens and separators according to the `implied *LWS` rule inherited from HTTP [RFC 2616 section 2.1](https://www.rfc-editor.org/info/rfc2616/#section-2.1). However, \[RFC 2616\] also states:
+> > Linear white space (LWS) MUST NOT be used between the type and subtype, nor between an attribute and its value.
+> This was later made explicit by a new grammar definition in [RFC 7231 section 3.1.1.1](https://tools.ietf.org/html/rfc7231#section-3.1.1.1):
 > 
 >     media-type = type "/" subtype *( OWS ";" OWS parameter )
 >     OWS        = *( SP / HTAB )
 >                ; optional whitespace
+>
+> **Community recommendation:** [#38](https://github.com/iipc/warc-specifications/issues/38)
+> When reading a media-type follow the RFC 7231 grammar definition. When generating a media-type prefer a single space before each parameter.
 
 All records with a non-empty block (non-zero Content-Length), except
 'continuation' records, should have a Content-Type field. Only if the
