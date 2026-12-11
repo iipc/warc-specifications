@@ -1848,6 +1848,13 @@ Example of 'resource' record
 
     [image/jpeg binary data here]
 
+> **Community errata:** [#110](https://github.com/iipc/warc-specifications/issues/110)
+> The example digest values above are not valid Base32. An alternative
+> might be:
+>
+>     WARC-Payload-Digest: sha1:DBXHDRBXLF4OMUZ5DN4JJ2KFUAOB6VK7
+>     WARC-Block-Digest: sha1:DBXHDRBXLF4OMUZ5DN4JJ2KFUAOB6VK7
+
 Example of 'request' record
 ---------------------------
 
@@ -1885,6 +1892,12 @@ Example of 'metadata' record
     via: http://www.archive.org/
     hopsFromSeed: E
     fetchTimeMs: 565
+
+> **Community errata:** [#110](https://github.com/iipc/warc-specifications/issues/110)
+> The example digest value above is not valid Base32. An alternative
+> might be:
+>
+>     WARC-Block-Digest: sha1:VXT4AF5BBZVHDYKNC2CSM7TEAWDB6CH7
 
 Example of 'revisit' record
 ---------------------------
@@ -1998,6 +2011,12 @@ and to report that this is the last record and what the total size is
     Content-Length: 302
 
     [last 302 bytes of image/jpeg binary data here]
+
+> **Community errata:** [#110](https://github.com/iipc/warc-specifications/issues/110)
+> The example block digest value above is not valid Base32. An
+> alternative might be:
+>
+>     WARC-Block-Digest: sha1:T7HXETFVA72MSS7ZENMFZY6ND6WF7KB7
 
 > **Community errata:** [#126](https://github.com/iipc/warc-specifications/issues/126)
 > The 'continuation' record in this example is inconsistent with the
