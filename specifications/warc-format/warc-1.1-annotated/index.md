@@ -459,6 +459,24 @@ white space.
 
 All records shall have a WARC-Record-ID field.
 
+> **Community recommendation:** [#119](https://github.com/iipc/warc-specifications/issues/119)
+> WARC writers should use a UUID ([RFC 9562](https://www.rfc-editor.org/info/rfc9562/))
+> as the WARC-Record-ID, formatted as a `urn:uuid:` URN using lowercase
+> hexadecimal digits. Version 4 (random) or version 7 (time-ordered) UUIDs
+> are recommended. Version 7 may be preferable where index locality or
+> compression of record IDs is a concern.
+>
+> If the UUID version encodes a timestamp (versions 1, 6 and 7), the
+> timestamp should represent the instant that data capture for record
+> creation began, as recorded in the record's WARC-Date, although it may
+> have a different precision.
+>
+> Readers should not assume that WARC-Record-ID values are UUIDs, or that
+> a timestamp encoded in one reflects the capture time. The WARC-Date
+> field remains the authoritative record of when capture began.
+>
+>     WARC-Record-ID: <urn:uuid:fa2bae55-1cb8-41e2-8dd0-cdbf0837f598>
+
 Content-Length (mandatory)
 --------------------------
 
