@@ -596,6 +596,7 @@ headers).
 
 > **Note:** Linear whitespace may be inserted between tokens and separators according to the `implied *LWS` rule inherited from HTTP [RFC 2616 section 2.1](https://www.rfc-editor.org/info/rfc2616/#section-2.1). However, \[RFC 2616\] also states:
 > > Linear white space (LWS) MUST NOT be used between the type and subtype, nor between an attribute and its value.
+>
 > This was later made explicit by a new grammar definition in [RFC 7231 section 3.1.1.1](https://tools.ietf.org/html/rfc7231#section-3.1.1.1):
 > 
 >     media-type = type "/" subtype *( OWS ";" OWS parameter )
