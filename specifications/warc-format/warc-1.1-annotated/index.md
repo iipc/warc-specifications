@@ -273,7 +273,7 @@ where any WARC rule has the same name as an \[[RFC 2616]\] rule, the
 definition here has been made the same, except in the case of the CHAR
 rule, which in WARC includes multibyte UTF- 8 characters.)
 
-> **Note:** WARC inherits the `implied *LWS` rule from [section 2.1 of RFC 2616](https://www.rfc-editor.org/info/rfc2616/#section-2.1) which allows inserting linear whitespace between adjacent tokens, quoted-strings and separators. This can include surprising locations that are not broadly supported by tools. In HTTP RFC 7230 this was replaced with [explicit grammar rules](https://www.rfc-editor.org/info/rfc7230/#section-3.2.3) for optional whitespace.
+> **Note:** WARC inherits the `implied *LWS` rule from [section 2.1 of RFC 2616](https://www.rfc-editor.org/rfc/rfc2616#section-2.1) which allows inserting linear whitespace between adjacent tokens, quoted-strings and separators. This can include surprising locations that are not broadly supported by tools. In HTTP RFC 7230 this was replaced with [explicit grammar rules](https://www.rfc-editor.org/rfc/rfc7230#section-3.2.3) for optional whitespace.
 >
 > **Community recommendation:** [#129](https://github.com/iipc/warc-specifications/issues/129) When writing WARC headers do not insert implied linear whitespace except:
 > - a single space before a field-value: `WARC-Type: response`
@@ -301,7 +301,7 @@ extra line with at least one space or tab character.
 > **Note:** Extending headers over multiple lines is rarely used 
 > in practice and is poorly supported by tools. This line folding 
 > mechanism was inherited from HTTP where it is now deprecated and
-> disallowed as of [RFC 7230](https://datatracker.ietf.org/doc/html/rfc7230#section-3.2.4).
+> disallowed as of [RFC 7230](https://www.rfc-editor.org/rfc/rfc7230#section-3.2.4).
 >
 > **Community recommendation:**  [#74](https://github.com/iipc/warc-specifications/issues/74)
 > Do not write WARC files with header fields spanning multiple lines.
@@ -309,7 +309,7 @@ extra line with at least one space or tab character.
 > **Community errata:** [#116](https://github.com/iipc/warc-specifications/issues/116)
 > The grammar of `warc-fields` repeats incorrectly. This
 > error was inherited from HTTP and has since been corrected by
-> [RFC 2616](https://www.rfc-editor.org/info/rfc2616/#section-4.1) as
+> [RFC 2616](https://www.rfc-editor.org/rfc/rfc2616#section-4.1) as
 > follows.
 >
 >     warc-fields  = *( named-field CRLF )
@@ -358,7 +358,7 @@ understood by WARC reading software.
 
 > **Note:** The 'encoded-word' mechanism is underspecified for WARC, rarely
 > implemented and largely obsoleted by unicode. It was removed from
-> HTTP in [RFC 7230](https://datatracker.ietf.org/doc/html/rfc7230#section-3.2.4).
+> HTTP in [RFC 7230](https://www.rfc-editor.org/rfc/rfc7230#section-3.2.4).
 >
 > **Community recommendation:** [#67](https://github.com/iipc/warc-specifications/issues/67)
 > Do not implement the 'encoded-word' mechanism.
@@ -476,7 +476,7 @@ white space.
 All records shall have a WARC-Record-ID field.
 
 > **Community recommendation:** [#119](https://github.com/iipc/warc-specifications/issues/119)
-> WARC writers should use a UUID ([RFC 9562](https://www.rfc-editor.org/info/rfc9562/))
+> WARC writers should use a UUID ([RFC 9562](https://www.rfc-editor.org/rfc/rfc9562))
 > as the WARC-Record-ID, formatted as a `urn:uuid:` URN using lowercase
 > hexadecimal digits. Version 4 (random) or version 7 (time-ordered) UUIDs
 > are recommended. Version 7 may be preferable where index locality or
@@ -594,10 +594,10 @@ headers).
     attribute     = token
     value         = token | quoted-string
 
-> **Note:** Linear whitespace may be inserted between tokens and separators according to the `implied *LWS` rule inherited from HTTP [RFC 2616 section 2.1](https://www.rfc-editor.org/info/rfc2616/#section-2.1). However, \[RFC 2616\] also states:
+> **Note:** Linear whitespace may be inserted between tokens and separators according to the `implied *LWS` rule inherited from HTTP [RFC 2616 section 2.1](https://www.rfc-editor.org/rfc/rfc2616#section-2.1). However, \[RFC 2616\] also states:
 > > Linear white space (LWS) MUST NOT be used between the type and subtype, nor between an attribute and its value.
 >
-> This was later made explicit by a new grammar definition in [RFC 7231 section 3.1.1.1](https://tools.ietf.org/html/rfc7231#section-3.1.1.1):
+> This was later made explicit by a new grammar definition in [RFC 7231 section 3.1.1.1](https://www.rfc-editor.org/rfc/rfc7231#section-3.1.1.1):
 > 
 >     media-type = type "/" subtype *( OWS ";" OWS parameter )
 >     OWS        = *( SP / HTAB )
@@ -772,9 +772,9 @@ retrieval time corresponding to the hostname in the record's target-Uri.
 
 > **Community recommendation:** [#100](https://github.com/iipc/warc-specifications/issues/100)
 > When recording IPv6 addresses writers should use the canonical
-> textual representation specified in [RFC5952](https://datatracker.ietf.org/doc/html/rfc5952).
+> textual representation specified in [RFC 5952](https://www.rfc-editor.org/rfc/rfc5952).
 > Readers should accept any of the 
-> [forms specified in RFC4291](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.2).
+> [forms specified in RFC 4291](https://www.rfc-editor.org/rfc/rfc4291#section-2.2).
 
 The WARC-IP-Address field may be used on 'response', 'resource',
 'request', 'metadata', and 'revisit' records, but shall not be used on
