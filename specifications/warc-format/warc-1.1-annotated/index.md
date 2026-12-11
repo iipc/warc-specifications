@@ -855,7 +855,7 @@ have a WARC-Target-URI field.
 > `"<" <'URI' per RFC 3986> ">"` however the examples in the standard
 > only included these characters for the record ID fields and not for 
 > WARC-Target-URI or WARC-Profile.
-> In WARC 1.1 these characters were moved from the definited of `uri`
+> In WARC 1.1 these characters were moved from the definition of `uri`
 > to the individual record ID fields to make the grammar consistent
 > with the examples and match what most implementations were doing in
 > practice.
@@ -952,7 +952,7 @@ types.
 > `"<" <'URI' per RFC 3986> ">"` however the examples in the standard
 > only included these characters for the record ID fields and not for 
 > WARC-Target-URI or WARC-Profile.
-> In WARC 1.1 these characters were moved from the definited of `uri`
+> In WARC 1.1 these characters were moved from the definition of `uri`
 > to the individual record ID fields to make the grammar consistent
 > with the examples and match what most implementations were doing in
 > practice.
