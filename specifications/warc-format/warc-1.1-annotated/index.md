@@ -307,10 +307,9 @@ extra line with at least one space or tab character.
 > Do not write WARC files with header fields spanning multiple lines.
 
 > **Community errata:** [#116](https://github.com/iipc/warc-specifications/issues/116)
-> The grammar of `warc-fields` repeats incorrectly. This
-> error was inherited from HTTP and has since been corrected by
-> [RFC 2616](https://www.rfc-editor.org/rfc/rfc2616#section-4.1) as
-> follows.
+> The grammar of `warc-fields` omits the CRLF that should follow each
+> named field. It should be corrected as follows, matching the equivalent
+> rule in [RFC 2616](https://www.rfc-editor.org/rfc/rfc2616#section-4.1).
 >
 >     warc-fields  = *( named-field CRLF )
 
