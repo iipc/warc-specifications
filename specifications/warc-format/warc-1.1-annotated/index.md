@@ -708,8 +708,8 @@ Any record may have a WARC-Block-Digest field.
 > |-----------|-------------|---------------|--------------------|-------------------|-------------------|-------------|
 > | MD5       | `md5:`      |               | lowercase Base16 | 32                | 32                | Yes, but broken.
 > | SHA-1     | `sha1:`     | `sha-1:`      | uppercase Base32 | 40                | 32                | Yes, but broken.
-> | XXH3      | `xxh3:`     |               | 16               |                   |                   | No, but really fast
-> | XXH128    | `xxh128:`   |               | 32               |                   |                   | No, but really fast
+> | XXH3      | `xxh3:`     |               |                  | 16                | 16                | No, but really fast
+> | XXH128    | `xxh128:`   |               |                  | 32                | 32                | No, but really fast
 > | SHA-224   | `sha224:`   | `sha-224:`    |                  | 56                | 48                | Yes
 > | SHA-256   | `sha256:`   | `sha-256:`    | lowercase Base16 | 64                | 56                | Yes, but vulnerable to length extension 
 > | SHA-384   | `sha384:`   | `sha-384:`    |                  | 96                | 80                | Yes
@@ -722,7 +722,7 @@ Any record may have a WARC-Block-Digest field.
 > | SHA3-512  | `sha3-512:` |               |                  | 128               | 104               | Yes
 > | BLAKE2s   | `blake2s:`  |               |                  | 64                | 56                | Yes
 > | BLAKE2b   | `blake2b:`  |               |                  | 128               | 104               | Yes
-> | BLAKE3    | `blake3:`   |               |                  | 64                |                   | Yes, and really fast
+> | BLAKE3    | `blake3:`   |               |                  | 64                | 56                | Yes, and really fast
 
 
 WARC-Payload-Digest
