@@ -273,7 +273,7 @@ where any WARC rule has the same name as an \[[RFC 2616]\] rule, the
 definition here has been made the same, except in the case of the CHAR
 rule, which in WARC includes multibyte UTF- 8 characters.)
 
-> **Note:** WARC inherits the `implied *LWS` rule from [section 2.1 of RFC 2616](https://www.rfc-editor.org/info/rfc2616/#section-2.1) which allows inserting linear whitespace between adjacent tokens, quoted-strings and separators. This can include surprising locations that are not broadly supported by tools. In HTTP RFC 7230 this was replaced with [explicit grammer rules](https://www.rfc-editor.org/info/rfc7230/#section-3.2.3) for optional whitespace.
+> **Note:** WARC inherits the `implied *LWS` rule from [section 2.1 of RFC 2616](https://www.rfc-editor.org/info/rfc2616/#section-2.1) which allows inserting linear whitespace between adjacent tokens, quoted-strings and separators. This can include surprising locations that are not broadly supported by tools. In HTTP RFC 7230 this was replaced with [explicit grammar rules](https://www.rfc-editor.org/info/rfc7230/#section-3.2.3) for optional whitespace.
 >
 > **Community recommendation:** [#129](https://github.com/iipc/warc-specifications/issues/129) When writing WARC headers do not insert implied linear whitespace except:
 > - a single space before a field-value: `WARC-Type: response`
@@ -653,7 +653,7 @@ record.
     digest-value      = token
 
 > **Note:**
-> The grammer for `digest-value` disallows the character `=` which is
+> The grammar for `digest-value` disallows the character `=` which is
 > used for padding in Base32 and `/` which is part of Base64 alphabet.
 >
 > **Community recommendation:** [#48](https://github.com/iipc/warc-specifications/issues/48)
