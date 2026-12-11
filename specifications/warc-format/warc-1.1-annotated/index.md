@@ -273,7 +273,7 @@ where any WARC rule has the same name as an \[[RFC 2616]\] rule, the
 definition here has been made the same, except in the case of the CHAR
 rule, which in WARC includes multibyte UTF- 8 characters.)
 
-> **Note:** WARC inherits the `implied *LWS` rule from [section 2.1 of RFC 2616](https://www.rfc-editor.org/info/rfc2616/#section-2.1) which allows inserting linear whitespace between adjacent tokens, quoted-strings and separators. This can include surprising locations that are not broadly supported by tools. In HTTP RFC 7230 this was replaced with [explicit grammer rules](https://www.rfc-editor.org/info/rfc7230/#section-3.2.3) for optional whitespace.
+> **Note:** WARC inherits the `implied *LWS` rule from [section 2.1 of RFC 2616](https://www.rfc-editor.org/rfc/rfc2616#section-2.1) which allows inserting linear whitespace between adjacent tokens, quoted-strings and separators. This can include surprising locations that are not broadly supported by tools. In HTTP RFC 7230 this was replaced with [explicit grammar rules](https://www.rfc-editor.org/rfc/rfc7230#section-3.2.3) for optional whitespace.
 >
 > **Community recommendation:** [#129](https://github.com/iipc/warc-specifications/issues/129) When writing WARC headers do not insert implied linear whitespace except:
 > - a single space before a field-value: `WARC-Type: response`
@@ -301,7 +301,7 @@ extra line with at least one space or tab character.
 > **Note:** Extending headers over multiple lines is rarely used 
 > in practice and is poorly supported by tools. This line folding 
 > mechanism was inherited from HTTP where it is now deprecated and
-> disallowed as of [RFC 7230](https://datatracker.ietf.org/doc/html/rfc7230#section-3.2.4).
+> disallowed as of [RFC 7230](https://www.rfc-editor.org/rfc/rfc7230#section-3.2.4).
 >
 > **Community recommendation:**  [#74](https://github.com/iipc/warc-specifications/issues/74)
 > Do not write WARC files with header fields spanning multiple lines.
@@ -309,7 +309,7 @@ extra line with at least one space or tab character.
 > **Community errata:** [#116](https://github.com/iipc/warc-specifications/issues/116)
 > The grammar of `warc-fields` repeats incorrectly. This
 > error was inherited from HTTP and has since been corrected by
-> [RFC 2616](https://www.rfc-editor.org/info/rfc2616/#section-4.1) as
+> [RFC 2616](https://www.rfc-editor.org/rfc/rfc2616#section-4.1) as
 > follows.
 >
 >     warc-fields  = *( named-field CRLF )
@@ -358,7 +358,7 @@ understood by WARC reading software.
 
 > **Note:** The 'encoded-word' mechanism is underspecified for WARC, rarely
 > implemented and largely obsoleted by unicode. It was removed from
-> HTTP in [RFC 7230](https://datatracker.ietf.org/doc/html/rfc7230#section-3.2.4).
+> HTTP in [RFC 7230](https://www.rfc-editor.org/rfc/rfc7230#section-3.2.4).
 >
 > **Community recommendation:** [#67](https://github.com/iipc/warc-specifications/issues/67)
 > Do not implement the 'encoded-word' mechanism.
@@ -476,7 +476,7 @@ white space.
 All records shall have a WARC-Record-ID field.
 
 > **Community recommendation:** [#119](https://github.com/iipc/warc-specifications/issues/119)
-> WARC writers should use a UUID ([RFC 9562](https://www.rfc-editor.org/info/rfc9562/))
+> WARC writers should use a UUID ([RFC 9562](https://www.rfc-editor.org/rfc/rfc9562))
 > as the WARC-Record-ID, formatted as a `urn:uuid:` URN using lowercase
 > hexadecimal digits. Version 4 (random) or version 7 (time-ordered) UUIDs
 > are recommended. Version 7 may be preferable where index locality or
@@ -594,9 +594,10 @@ headers).
     attribute     = token
     value         = token | quoted-string
 
-> **Note:** Linear whitespace may be inserted between tokens and separators according to the `implied *LWS` rule inherited from HTTP [RFC 2616 section 2.1](https://www.rfc-editor.org/info/rfc2616/#section-2.1). However, \[RFC 2616\] also states:
+> **Note:** Linear whitespace may be inserted between tokens and separators according to the `implied *LWS` rule inherited from HTTP [RFC 2616 section 2.1](https://www.rfc-editor.org/rfc/rfc2616#section-2.1). However, \[RFC 2616\] also states:
 > > Linear white space (LWS) MUST NOT be used between the type and subtype, nor between an attribute and its value.
-> This was later made explicit by a new grammar definition in [RFC 7231 section 3.1.1.1](https://tools.ietf.org/html/rfc7231#section-3.1.1.1):
+>
+> This was later made explicit by a new grammar definition in [RFC 7231 section 3.1.1.1](https://www.rfc-editor.org/rfc/rfc7231#section-3.1.1.1):
 > 
 >     media-type = type "/" subtype *( OWS ";" OWS parameter )
 >     OWS        = *( SP / HTAB )
@@ -652,7 +653,7 @@ record.
     digest-value      = token
 
 > **Note:**
-> The grammer for `digest-value` disallows the character `=` which is
+> The grammar for `digest-value` disallows the character `=` which is
 > used for padding in Base32 and `/` which is part of Base64 alphabet.
 >
 > **Community recommendation:** [#48](https://github.com/iipc/warc-specifications/issues/48)
@@ -694,10 +695,10 @@ Any record may have a WARC-Block-Digest field.
 >   compatibility labels with the recommended label. For example, 
 >   replace `SHA-1:` with `sha1:`
 > * To determine whether the digest was encoded as Base16 or Base32
->   check of the `digest-value` (see table below).
->    * In the case of MD5 the Base16 and Base32 encoding are both 32
->      characters long. Detect Base32 by the presence of a padding `=`
->      character at the end.
+>   check the length of the `digest-value` (see table below).
+>    * In the case of MD5, XXH3 and XXH128 the Base16 and Base32
+>      encodings are the same length. Detect Base32 by the presence of
+>      padding `=` characters at the end.
 > * When comparing digests to each other first decode or normalize the
 >   base encoding.
 > * Accept both uppercase and lowercase ASCII letters when decoding
@@ -707,8 +708,8 @@ Any record may have a WARC-Block-Digest field.
 > |-----------|-------------|---------------|--------------------|-------------------|-------------------|-------------|
 > | MD5       | `md5:`      |               | lowercase Base16 | 32                | 32                | Yes, but broken.
 > | SHA-1     | `sha1:`     | `sha-1:`      | uppercase Base32 | 40                | 32                | Yes, but broken.
-> | XXH3      | `xxh3:`     |               | 16               |                   |                   | No, but really fast
-> | XXH128    | `xxh128:`   |               | 32               |                   |                   | No, but really fast
+> | XXH3      | `xxh3:`     |               |                  | 16                | 16                | No, but really fast
+> | XXH128    | `xxh128:`   |               |                  | 32                | 32                | No, but really fast
 > | SHA-224   | `sha224:`   | `sha-224:`    |                  | 56                | 48                | Yes
 > | SHA-256   | `sha256:`   | `sha-256:`    | lowercase Base16 | 64                | 56                | Yes, but vulnerable to length extension 
 > | SHA-384   | `sha384:`   | `sha-384:`    |                  | 96                | 80                | Yes
@@ -721,7 +722,7 @@ Any record may have a WARC-Block-Digest field.
 > | SHA3-512  | `sha3-512:` |               |                  | 128               | 104               | Yes
 > | BLAKE2s   | `blake2s:`  |               |                  | 64                | 56                | Yes
 > | BLAKE2b   | `blake2b:`  |               |                  | 128               | 104               | Yes
-> | BLAKE3    | `blake3:`   |               |                  | 64                |                   | Yes, and really fast
+> | BLAKE3    | `blake3:`   |               |                  | 64                | 56                | Yes, and really fast
 
 
 WARC-Payload-Digest
@@ -771,9 +772,9 @@ retrieval time corresponding to the hostname in the record's target-Uri.
 
 > **Community recommendation:** [#100](https://github.com/iipc/warc-specifications/issues/100)
 > When recording IPv6 addresses writers should use the canonical
-> textual representation specified in [RFC5952](https://datatracker.ietf.org/doc/html/rfc5952).
+> textual representation specified in [RFC 5952](https://www.rfc-editor.org/rfc/rfc5952).
 > Readers should accept any of the 
-> [forms specified in RFC4291](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.2).
+> [forms specified in RFC 4291](https://www.rfc-editor.org/rfc/rfc4291#section-2.2).
 
 The WARC-IP-Address field may be used on 'response', 'resource',
 'request', 'metadata', and 'revisit' records, but shall not be used on
@@ -854,7 +855,7 @@ have a WARC-Target-URI field.
 > `"<" <'URI' per RFC 3986> ">"` however the examples in the standard
 > only included these characters for the record ID fields and not for 
 > WARC-Target-URI or WARC-Profile.
-> In WARC 1.1 these characters were moved from the definited of `uri`
+> In WARC 1.1 these characters were moved from the definition of `uri`
 > to the individual record ID fields to make the grammar consistent
 > with the examples and match what most implementations were doing in
 > practice.
@@ -951,7 +952,7 @@ types.
 > `"<" <'URI' per RFC 3986> ">"` however the examples in the standard
 > only included these characters for the record ID fields and not for 
 > WARC-Target-URI or WARC-Profile.
-> In WARC 1.1 these characters were moved from the definited of `uri`
+> In WARC 1.1 these characters were moved from the definition of `uri`
 > to the individual record ID fields to make the grammar consistent
 > with the examples and match what most implementations were doing in
 > practice.
@@ -1240,7 +1241,7 @@ optional.
 - 'fetchTimeMs': time in milliseconds that it took to collect the
   archived URI, starting from the initiation of network traffic.
 
-> **Community recommendation:** #59
+> **Community clarification:** [#59](https://github.com/iipc/warc-specifications/issues/59)
 > The `hopsFromSeed` field comes from the [discovery path](https://heritrix.readthedocs.io/en/latest/glossary.html#discovery-path)
 > concept in the Heritrix web crawler. In Heritrix, an unshortened path
 > contains one character for each hop from the seed. For example, `LLLE`
@@ -1472,7 +1473,7 @@ application/warc-fields.
 > **Community errata:** [#50](https://github.com/iipc/warc-specifications/issues/50)
 > The sentence above could be interpreted as disallowing other types of
 > warcinfo and metadata records. However, this would be inconsistent 
-> with the wording in sections 6.2 and 6.6 which appear to intentionally
+> with the wording in 6.2 and 6.6 which appear to intentionally
 > allow other types. In practice some tools do use other MIME types
 > for these records.
 
@@ -1913,8 +1914,8 @@ Example of 'revisit' record
 ---------------------------
 
 > **Community errata:** [#36](https://github.com/iipc/warc-specifications/issues/36)
-> The WARC-Profile header in this example is inconsistent with section
-> 6.7.3 and should be corrected as follows.
+> The WARC-Profile header in this example is inconsistent with 6.7.3
+> and should be corrected as follows.
 > 
 >     WARC-Profile: http://netpreserve.org/warc/1.1/revisit/server-not-modified
 
@@ -2030,7 +2031,7 @@ and to report that this is the last record and what the total size is
 
 > **Community errata:** [#126](https://github.com/iipc/warc-specifications/issues/126)
 > The 'continuation' record in this example is inconsistent with the
-> recommendation in [clause 7](#record-segmentation):
+> recommendation in [Clause 7](#record-segmentation):
 >
 > > Segments other than the first should not contain other optional fields,
 > > as segments merely serve to continue the record data block of the first
