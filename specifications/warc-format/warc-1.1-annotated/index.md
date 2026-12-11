@@ -1473,7 +1473,7 @@ application/warc-fields.
 > **Community errata:** [#50](https://github.com/iipc/warc-specifications/issues/50)
 > The sentence above could be interpreted as disallowing other types of
 > warcinfo and metadata records. However, this would be inconsistent 
-> with the wording in sections 6.2 and 6.6 which appear to intentionally
+> with the wording in 6.2 and 6.6 which appear to intentionally
 > allow other types. In practice some tools do use other MIME types
 > for these records.
 
@@ -1914,8 +1914,8 @@ Example of 'revisit' record
 ---------------------------
 
 > **Community errata:** [#36](https://github.com/iipc/warc-specifications/issues/36)
-> The WARC-Profile header in this example is inconsistent with section
-> 6.7.3 and should be corrected as follows.
+> The WARC-Profile header in this example is inconsistent with 6.7.3
+> and should be corrected as follows.
 > 
 >     WARC-Profile: http://netpreserve.org/warc/1.1/revisit/server-not-modified
 
@@ -2031,7 +2031,7 @@ and to report that this is the last record and what the total size is
 
 > **Community errata:** [#126](https://github.com/iipc/warc-specifications/issues/126)
 > The 'continuation' record in this example is inconsistent with the
-> recommendation in [clause 7](#record-segmentation):
+> recommendation in [Clause 7](#record-segmentation):
 >
 > > Segments other than the first should not contain other optional fields,
 > > as segments merely serve to continue the record data block of the first
