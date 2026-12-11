@@ -918,6 +918,16 @@ The WARC-Filename is the filename containing the current 'warcinfo' record.
 
     WARC-Filename = "WARC-Filename" ":" ( TEXT | quoted-string )
 
+> **Community errata:** [#72](https://github.com/iipc/warc-specifications/issues/72)
+> As written, this rule only permits a single-octet filename unless it is
+> quoted. The intended rule is likely:
+>
+>     WARC-Filename = "WARC-Filename" ":" ( *TEXT | quoted-string )
+>
+> Even so, the rule is ambiguous because TEXT includes the double quote
+> character: `WARC-Filename: "foo"` could be read as either `"foo"` or
+> `foo`. Writers should write the filename without quotes.
+
 The WARC-Filename field may be used in 'warcinfo' type records and shall
 not be used for other record types.
 
