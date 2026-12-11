@@ -1794,6 +1794,14 @@ Example of 'response' record
 Example of 'resource' record
 ----------------------------
 
+> **Community errata:** [#128](https://github.com/iipc/warc-specifications/issues/128)
+> The WARC-Target-URI in this example appears to be intended as the local
+> path `/var/www/htdoc/images/logoc.jpg`, but in `file://var/www/...` the
+> `var` component is interpreted as a hostname rather than as part of the
+> path. It should be corrected as follows.
+>
+>     WARC-Target-URI: file:///var/www/htdoc/images/logoc.jpg
+
     WARC/1.1
     WARC-Type: resource
     WARC-Target-URI: file://var/www/htdoc/images/logoc.jpg
